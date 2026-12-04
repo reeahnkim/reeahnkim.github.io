@@ -1,0 +1,142 @@
+---
+title: Nunchi
+description: A camera simulator and testbed where a vision-language model can ask for a targeted retake.
+question: Can a vision model ask for a better exposure?
+period: 2026–present
+role: Project lead
+order: 1
+links:
+  - label: Project page
+    href: https://unchartedwhispers.github.io/nunchi/
+  - label: Metering sweep
+    href: https://unchartedwhispers.github.io/nunchi/metering-sweep.html
+---
+
+import Figure from '../../components/Figure.astro';
+import brownWhole from '../../assets/nunchi/brown-whole-frame.jpg';
+import brownModel from '../../assets/nunchi/brown-model-directed.jpg';
+import magentaOn from '../../assets/nunchi/magenta-on-object.jpg';
+import magentaWall from '../../assets/nunchi/magenta-ball-and-wall.jpg';
+import magentaWhole from '../../assets/nunchi/magenta-whole-frame.jpg';
+import purpleWhole from '../../assets/nunchi/purple-whole-frame.jpg';
+import purpleModel from '../../assets/nunchi/purple-model-directed.jpg';
+
+Nunchi (Korean for “eye-measure”) is a simulated active perception system and testbed.
+A vision-language model can point to a region and ask the camera to meter on it for a second photo.
+I lead the project with Jieun Kim, Joon Ho Han and Hyeonseong Choi at Seoul National University.
+
+## What we built
+
+We built a camera simulator and evaluation testbed from RAW captures in the [Multi-Illumination Dataset](https://projects.csail.mit.edu/illumination/).
+The simulator holds the scene and framing fixed while changing exposure.
+We used material masks and albedo maps to generate object-localization questions based on color and material, and integrated an existing region-metering tool into the model’s workflow.
+
+We compare three ways of choosing the exposure.
+
+- **Whole-frame metering** uses the camera’s default starting exposure.
+- **Known-target metering** uses the object’s annotated location to estimate how much a better exposure could help.
+- **Model-directed metering** uses the box the model supplies when the simulator prompts it to retake the photo.
+
+## An example
+
+<p class="prompt-label">We ask the model</p>
+<p class="prompt">“Locate the brown object.”</p>
+
+<Figure
+  stack
+  legend
+  caption="Both photos are simulated from the same scene and viewpoint. Only the exposure changes."
+  items={[
+    {
+      src: brownWhole,
+      step: 1,
+      label: 'First photo',
+      sublabel: 'Whole-frame metering',
+      alt: 'First capture, metered on the whole frame. A dark corner with a tote bag, a golf bag and a backpack. A magenta box marks the brown ball in the shadow, and a larger yellow box, the model’s first answer, only partly covers it.',
+      note: 'The camera exposes for the whole frame, so the shadow where the ball sits comes out almost black. The magenta box marks the ball. The model’s first answer, the yellow box, is too big and only partly covers it.',
+    },
+    {
+      src: brownModel,
+      step: 2,
+      label: 'Retake',
+      sublabel: 'Model-directed metering',
+      alt: 'Retake, exposed for the model’s cyan look box, the same area as its first answer. The brown ball is now visible, and the model’s yellow final answer boxes it tightly.',
+      note: 'The camera finds 93% of the yellow box too dark and asks the model where to expose the retake. The model picks the same area for a second look, the cyan box. In the retake the ball shows, and the new yellow answer sits right on the magenta box.',
+    },
+  ]}
+/>
+
+### What changes when the metering box grows?
+
+In the magenta-ball scene, expanding the box to include the bright wall makes the camera darken the image.
+Metering on the whole room brightens it again.
+
+<Figure
+  caption="Zoomed on the magenta ball in three photos of the same scene. The box on the ball covers 0.38% of the frame, and the box with the wall covers 3.4%, 70% of it white wall. Taking in the wall exposes the ball 1.7 stops darker than metering on the ball, and the whole frame exposes it 1.0 stop brighter. L* is lightness, from 0 for black to 100 for white."
+  items={[
+    {
+      src: magentaOn,
+      label: 'On the ball',
+      sublabel: 'Ball L* 45',
+      alt: 'Zoomed on the magenta ball, metered on a small box inside the ball. The ball is a saturated magenta.',
+    },
+    {
+      src: magentaWall,
+      label: 'Ball and wall',
+      sublabel: 'Ball L* 19',
+      alt: 'Same area, metered on a larger box that takes in the white wall around the ball. The ball turns dark purple.',
+    },
+    {
+      src: magentaWhole,
+      label: 'Whole frame',
+      sublabel: 'Ball L* 63',
+      alt: 'Same area, metered on the whole frame. The ball turns light pink.',
+    },
+  ]}
+/>
+
+In the [metering sweep](https://unchartedwhispers.github.io/nunchi/metering-sweep.html), you can switch between metering boxes in five selected scenes and see how the exposure of the object changes.
+
+### When a second photo still fails
+
+<p class="prompt-label">We ask the model</p>
+<p class="prompt">“Locate the purple opaque plastic object.”</p>
+
+<Figure
+  stack
+  legend
+  caption="Asked to locate a purple object, the model meters on a neighboring bottle. The second photo makes the purple cap clearer, yet the model still picks the bottle."
+  items={[
+    {
+      src: purpleWhole,
+      step: 1,
+      label: 'First photo',
+      sublabel: 'Whole-frame metering',
+      alt: 'First capture, metered on the whole frame. Dim shelves with baskets of toiletries. A magenta box marks the purple cap, and the model’s yellow first answer is on the bottle beside it.',
+    },
+    {
+      src: purpleModel,
+      step: 2,
+      label: 'Retake',
+      sublabel: 'Model-directed metering',
+      alt: 'Retake, metered on the model’s cyan look box around the bottle. The bottle and the purple cap are both clear, and the model’s yellow final answer is on the bottle again.',
+    },
+  ]}
+/>
+
+<p class="callout">Methods and evaluations to come.</p>
+
+## What I learned
+
+A clearer photo is only half of the problem.
+In the purple example the retake shows the cap, and the model still picks the bottle.
+So we test two things, whether the camera can recover the visual evidence and whether the model makes use of it.
+
+What sits inside the metering box matters as much as where the box is.
+In the magenta scene, taking in the bright wall made the ball 1.7 stops darker.
+
+<div class="credits">
+
+Example images were rendered from the [Multi-Illumination Dataset](https://projects.csail.mit.edu/illumination/) (Murmann et al., ICCV 2019, CC BY 4.0) and annotated for Nunchi.
+
+</div>

@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/url';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for does not exist." noindex>
+  <div class="page">
+    <h1>Page not found</h1>
+    <p class="lede" style="margin-top: 1.1rem">This address may have moved, or it never existed.</p>
+    <p class="link-row more">
+      <a href={withBase('/')}>Home</a>
+      <a href={withBase('/projects/')}>Projects</a>
+      <a href={withBase('/writing/')}>Writing</a>
+    </p>
+  </div>
+</BaseLayout>

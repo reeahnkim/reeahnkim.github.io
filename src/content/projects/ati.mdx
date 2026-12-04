@@ -1,0 +1,56 @@
+---
+title: Artificial Tripartite Intelligence
+description: A robot perception demo that adapts camera capture to the scene and motion.
+question: Can a robot fix its camera settings before perception, instead of asking a model to cope with a bad frame?
+period: 2026
+role: Co-author, ACM MobiSys 2026 demo
+order: 4
+links:
+  - label: Project page
+    href: https://unchartedwhispers.github.io/ati/
+  - label: Demo paper
+    href: https://doi.org/10.1145/3812835.3814979
+  - label: Video
+    href: https://youtu.be/ck4-pPziEZ0
+---
+
+import Figure from '../../components/Figure.astro';
+import setup from '../../assets/ati/setup.jpg';
+
+Lighting and motion change what a camera delivers to a model.
+Artificial Tripartite Intelligence (ATI) treats sensing as an active part of physical AI.
+It puts sensor control at the front of the loop, correcting exposure and motion blur before perception, and calls a large remote model only when it has to.
+
+## What we built
+
+ATI is a bio-inspired, sensor-first architecture with four levels.
+
+- **Brainstem (L1)** provides reflex control that keeps the sensor signal usable.
+- **Cerebellum (L2)** calibrates the sensor continuously.
+- **L3 and L4** select and run routine skills on the device, and turn to a large remote model for deep reasoning.
+
+In the camera demo, L2 is a contextual bandit.
+It picks bounded ISO and exposure changes from the device and its surroundings, rewarded by L3’s confidence and the image’s sharpness.
+The learned policy is consolidated into a motion × light table for fast lookups.
+
+## My role
+
+I’m the third of five authors on the demo paper, with Subeom Park, You Rim Choi, GiHyeon Kim and Hyung-Sin Kim.
+I contributed to the live demo of adaptive camera sensing for robot perception at ACM MobiSys 2026.
+
+## An example
+
+<Figure
+  caption="The same tabletop driving scene in bright and dark light. A small camera-equipped car drives a looped track, with a teddy bear as the target. Figure from the ATI project page."
+  items={[
+    {
+      src: setup,
+      alt: 'Two photos of the same tabletop scene, labeled Bright and Dark. A small car with a phone mounted on it sits on a looped toy track, with a teddy bear on the floor beside the table.',
+    },
+  ]}
+/>
+
+## What I learned
+
+What a model sees depends on the system around it, starting with how the camera picks its exposure.
+That made me ask whether such a system could be searched for instead of designed by hand, which became [Optician](/projects/optician/).

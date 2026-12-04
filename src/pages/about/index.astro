@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import { CONTACT } from '../../consts';
+---
+
+<BaseLayout
+  title="About"
+  description="Reeahn Kim is a graduate researcher at Seoul National University who studies how vision models work with cameras."
+>
+  <div class="page">
+    <h1>About</h1>
+    <div class="prose">
+      <p class="lede">I study how vision models work with cameras.</p>
+      <p>
+        I’m a graduate researcher at Seoul National University. My interests are active perception, computational
+        imaging and on-device vision–language models. I earned my B.S. in Computer Science and Engineering at Seoul
+        National University in 2026, cum laude.
+      </p>
+
+      <h2>Research</h2>
+      <p>
+        I lead <a href={withBase('/projects/nunchi/')}>Nunchi</a>, where a vision-language model asks the camera for a
+        better exposure. Before that I led <a href={withBase('/projects/optician/')}>Optician</a>, a search for rules
+        that choose among exposures.
+      </p>
+      <p>I have also worked in three labs at Seoul National University.</p>
+      <ul>
+        <li>
+          In the AIoT Lab, I contributed to the live MobiSys 2026 demo of <a
+            href={withBase('/projects/ati/')}>adaptive camera sensing for robot perception</a
+          >. I also wrote an image-captioning annotation protocol, collected annotations and resolved disagreements.
+        </li>
+        <li>
+          In the Human-Centered Computer Systems Lab, I worked on 6D object tracking in XR. I used optical flow to
+          update the tracker’s input crop when fast motion moved the target out of it.
+        </li>
+        <li>
+          In the Computing and Memory Architecture Lab, I studied CUDA and PyTorch implementations of 3D Gaussian
+          Splatting and methods for representing dynamic scenes.
+        </li>
+      </ul>
+
+      <h2>Writing and teaching</h2>
+      <p>
+        At FriendliAI I wrote ten developer tutorials on serving and building with language models. They are listed
+        under <a href={withBase('/writing/')}>Writing</a>.
+      </p>
+      <p>
+        In 2026 I taught Python in Seoul National University’s Big Data Fintech AI Advanced Expert Program. Earlier I
+        mentored first-year students in math and tutored an elementary school student through the Seoul YWCA.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. You can also find me on <a
+          href={CONTACT.scholar}>Google Scholar</a
+        > and <a href={CONTACT.github}>GitHub</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,15 @@
+---
+// Key for the boxes drawn on the Nunchi example images.
+interface Props {
+  /** Leave out the look box for images that don't show one. */
+  look?: boolean;
+}
+
+const { look = true } = Astro.props;
+---
+
+<ul class="box-legend" aria-label="Box colors">
+  <li style="--key: rgb(255, 0, 200)">the object</li>
+  <li style="--key: rgb(255, 210, 0)">the model’s answer</li>
+  {look && <li style="--key: rgb(0, 200, 255)">where the model looked</li>}
+</ul>

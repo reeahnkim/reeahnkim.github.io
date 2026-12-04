@@ -1,0 +1,75 @@
+[
+  {
+    "id": "litellm-friendli-integration",
+    "title": "Showcasing FriendliAI’s Integration with LiteLLM",
+    "publishDate": "2024-07-12",
+    "url": "https://friendli.ai/blog/litellm-friendli-integration",
+    "outlet": "FriendliAI",
+    "featured": true
+  },
+  {
+    "id": "llm-function-calling",
+    "title": "Friendli Tools Part 1: Function Calling—Connecting LLMs with Functions and APIs",
+    "publishDate": "2024-07-18",
+    "url": "https://friendli.ai/blog/llm-function-calling",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "ai-agents-function-calling",
+    "title": "Friendli Tools Part 2: Function Calling—Building AI Agents with Slack Integration and Weather Tool",
+    "publishDate": "2024-07-22",
+    "url": "https://friendli.ai/blog/ai-agents-function-calling",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "friendli-tools-llama3-outperforms-gpt4o",
+    "title": "Friendli Tools Part 3: Function Calling—How Llama 3 70B Can Outperform GPT-4o",
+    "publishDate": "2024-07-24",
+    "url": "https://friendli.ai/blog/friendli-tools-llama3-outperforms-gpt4o",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "rag-mongodb-friendli",
+    "title": "Retrieval Augmented Generation (RAG) with MongoDB and FriendliAI",
+    "publishDate": "2024-08-06",
+    "url": "https://friendli.ai/blog/rag-mongodb-friendli",
+    "outlet": "FriendliAI",
+    "featured": true
+  },
+  {
+    "id": "llm-fine-tuning-friendliai-wandb",
+    "title": "Hassle-free LLM Fine-tuning with FriendliAI and Weights & Biases",
+    "publishDate": "2024-08-19",
+    "url": "https://friendli.ai/blog/llm-fine-tuning-friendliai-wandb",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "meta-llama-3-1-available-friendli",
+    "title": "Experience Meta Llama 3.1’s Outstanding Performance on Friendli",
+    "publishDate": "2024-08-22",
+    "url": "https://friendli.ai/blog/meta-llama-3-1-available-friendli",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "friendli-container-llm-on-premise",
+    "title": "Friendli Container Part 1: Efficiently Serving LLMs On-Premise",
+    "publishDate": "2024-08-23",
+    "url": "https://friendli.ai/blog/friendli-container-llm-on-premise",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "friendli-container-monitoring-grafana",
+    "title": "Friendli Container Part 2: Monitoring with Grafana",
+    "publishDate": "2024-08-26",
+    "url": "https://friendli.ai/blog/friendli-container-monitoring-grafana",
+    "outlet": "FriendliAI"
+  },
+  {
+    "id": "ai-agent-google-calendar",
+    "title": "Building an AI Agent for Google Calendar—Part 1: Step-by-Step Tutorial with Full Code",
+    "publishDate": "2024-08-29",
+    "url": "https://friendli.ai/blog/ai-agent-google-calendar",
+    "outlet": "FriendliAI",
+    "featured": true
+  }
+]

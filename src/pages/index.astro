@@ -1,0 +1,126 @@
+---
+import { getCollection, getEntry } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BoxLegend from '../components/BoxLegend.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { withBase } from '../lib/url';
+import { formatDate, isoDate } from '../lib/date';
+import { CONTACT, NUNCHI_SWEEP_URL } from '../consts';
+import portrait from '../assets/portrait.jpg';
+import brownWhole from '../assets/nunchi/brown-whole-frame.jpg';
+import brownModel from '../assets/nunchi/brown-model-directed.jpg';
+
+const nunchi = await getEntry('projects', 'nunchi');
+if (!nunchi) throw new Error('Missing src/content/projects/nunchi.mdx');
+
+const moreProjects = (await getCollection('projects', ({ id }) => ['optician', 'storybridge'].includes(id))).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+
+const featuredWriting = (await getCollection('writing', ({ data }) => data.featured)).sort(
+  (a, b) => a.data.publishDate.valueOf() - b.data.publishDate.valueOf(),
+);
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Reeahn Kim',
+  url: new URL(withBase('/'), Astro.site).href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Seoul National University' },
+  sameAs: [CONTACT.scholar, CONTACT.github],
+};
+---
+
+<BaseLayout>
+  <StructuredData slot="head" schema={person} />
+
+  <div class="page">
+    <section class="intro" aria-labelledby="name">
+      <div>
+        <h1 id="name">Reeahn Kim</h1>
+        <p class="lede">Hi, I’m Reeahn Kim. I study how vision models work with cameras.</p>
+        <p>I’m a graduate researcher at Seoul National University.</p>
+      </div>
+      <Image
+        class="portrait"
+        src={portrait}
+        alt="Reeahn Kim"
+        width={136}
+        height={136}
+        densities={[1, 2, 3]}
+        loading="eager"
+      />
+    </section>
+
+    <section class="section" aria-labelledby="projects">
+      <h2 id="projects" class="section-title">Projects</h2>
+
+      <figure class="feature">
+        <div class="feature-head">
+          <h3><a href={withBase('/projects/nunchi/')}>{nunchi.data.title}</a></h3>
+          <p>{nunchi.data.description}</p>
+        </div>
+        <div class="fig-grid" style="--cols: 2" data-stack>
+          <div class="fig-item">
+            <p class="fig-label">Exposed for the whole frame</p>
+            <Image
+              src={brownWhole}
+              alt="A dark corner with a tote bag, a golf bag and a backpack. A magenta box marks a brown ball in the shadow, and a larger yellow box, the model’s first answer, only partly covers it."
+              sizes="(min-width: 46rem) 21rem, 100vw"
+            />
+          </div>
+          <div class="fig-item">
+            <p class="fig-label">Exposed for the model’s box</p>
+            <Image
+              src={brownModel}
+              alt="The same corner, exposed for the cyan box the model chose. The brown ball is now visible, and the model’s yellow answer boxes it tightly."
+              sizes="(min-width: 46rem) 21rem, 100vw"
+            />
+          </div>
+        </div>
+        <BoxLegend />
+        <figcaption>
+          <p class="caption-title">Same scene, two exposures</p>
+          <p>
+            Asked to locate the brown object, the model picks a region in the dark corner, and the camera meters on
+            it for a second photo.
+          </p>
+          <p class="link-row">
+            <a href={withBase('/projects/nunchi/')}>About the project</a>
+            <a href={NUNCHI_SWEEP_URL}>Try the metering sweep</a>
+          </p>
+        </figcaption>
+      </figure>
+
+      <ul class="item-list">
+        {
+          moreProjects.map((project) => (
+            <li>
+              <a class="item-title" href={withBase(`/projects/${project.id}/`)}>
+                {project.data.title}
+              </a>
+              <p class="item-desc">{project.data.description}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="more"><a href={withBase('/projects/')}>All projects</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="writing">
+      <h2 id="writing" class="section-title">Writing</h2>
+      <ul class="item-list dated-list">
+        {
+          featuredWriting.map((article) => (
+            <li>
+              <time datetime={isoDate(article.data.publishDate)}>{formatDate(article.data.publishDate)}</time>
+              <a href={article.data.url}>{article.data.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="more"><a href={withBase('/writing/')}>All writing</a></p>
+    </section>
+  </div>
+</BaseLayout>

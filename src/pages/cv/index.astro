@@ -1,0 +1,251 @@
+---
+// Web version of the academic CV (cv.tex). Keep the two in step when either changes.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import { CONTACT } from '../../consts';
+---
+
+<BaseLayout title="CV" description="Curriculum vitae of Reeahn Kim, graduate researcher at Seoul National University.">
+  <div class="page cv">
+    <h1>Curriculum Vitae</h1>
+    <p class="cv-contact link-row">
+      <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+      <a href={CONTACT.scholar}>Google Scholar</a>
+    </p>
+
+    <section class="cv-section">
+      <h2>Research Interests</h2>
+      <div class="cv-body">
+        <p>Active perception, computational imaging, on-device vision–language models.</p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Education</h2>
+      <div class="cv-body">
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">Seoul National University</span>
+            <span class="cv-entry-date">Mar. 2026–Present</span>
+          </div>
+          <div class="cv-entry-role">Integrated M.S./Ph.D. studies, Graduate School of Data Science</div>
+          <p>Advised by Hyung-Sin Kim.</p>
+        </div>
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">Seoul National University</span>
+            <span class="cv-entry-date">Mar. 2021–Feb. 2026</span>
+          </div>
+          <div class="cv-entry-role">B.S. in Computer Science and Engineering, cum laude</div>
+          <p>College of Liberal Studies · GPA 3.65/4.30 (93.50/100 equivalent).</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Honors and Awards</h2>
+      <div class="cv-body">
+        <p><strong>Kwanjeong Foundation Scholarship</strong>, awarded for academic excellence, 2023.</p>
+        <p>
+          <strong>Merit Scholarships</strong>, Seoul National University, Fall 2021, Spring 2022, and Fall 2022.
+        </p>
+        <p><strong>Outstanding Volunteer Award</strong>, SNU Institute for Global Social Responsibility, 2021.</p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Publications</h2>
+      <div class="cv-body">
+        <p>
+          You Rim Choi, Subeom Park, <span class="me">Reeahn Kim</span>, and Hyung-Sin Kim. Organized Plasticity for
+          Cost-Bounded Continual Adaptation. <em>ICML Workshop on Continual Adaptation at Scale (CATS)</em>, 2026.
+          Poster. <a href="https://openreview.net/forum?id=KFZAi2vIRK">[Paper]</a>
+        </p>
+        <p>
+          Subeom Park, You Rim Choi, <span class="me">Reeahn Kim</span>, GiHyeon Kim, and Hyung-Sin Kim. Demo:
+          Artificial Tripartite Intelligence, A Bio-Inspired Sensor-First Architecture for Physical AI. <em
+            >ACM MobiSys Companion</em
+          >, 2026. <a href="https://doi.org/10.1145/3812835.3814979">[Paper]</a>{' '}
+          <a href="https://unchartedwhispers.github.io/ati/">[Project]</a>{' '}
+          <a href="https://youtu.be/ck4-pPziEZ0">[Video]</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Research Projects</h2>
+      <div class="cv-body">
+        <div>
+          <div class="cv-entry-head">
+            <a class="cv-entry-title" href={withBase('/projects/nunchi/')}>Nunchi</a>
+            <span class="cv-entry-date">2026–Present</span>
+          </div>
+          <div class="cv-entry-head cv-entry-role">
+            <span>Project Lead, VLM-directed camera exposure</span>
+            <a href="https://unchartedwhispers.github.io/nunchi/">[Project]</a>
+          </div>
+          <ul>
+            <li>
+              Led development of an active perception system that lets VLMs request targeted retakes through an
+              exposure metering tool.
+            </li>
+            <li>
+              Built a testbed from RAW captures in the Multi-Illumination Dataset and automated question generation for
+              object localization, color, and material identification.
+            </li>
+            <li>
+              Implemented an evaluator comparing whole-frame metering, ground-truth target metering, and model-directed
+              retakes.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="cv-entry-head">
+            <a class="cv-entry-title" href={withBase('/projects/optician/')}>Optician</a>
+            <span class="cv-entry-date">2026</span>
+          </div>
+          <div class="cv-entry-role">Project Lead, LLM-guided exposure-rule discovery</div>
+          <ul>
+            <li>
+              Led development of an agentic system to test whether LLMs could develop exposure selection algorithms for
+              classification.
+            </li>
+            <li>
+              Designed and implemented an iterative search pipeline in which LLM agents proposed and coded
+              exposure-selection rules, then used vision model feedback.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="cv-entry-head">
+            <a class="cv-entry-title" href={withBase('/projects/storybridge/')}>StoryBridge</a>
+            <span class="cv-entry-date">2026</span>
+          </div>
+          <div class="cv-entry-role">Team Lead, Principles and Practices of Software Development, SNU</div>
+          <ul>
+            <li>
+              Led the design and development of a real-time translation and narration system to help multilingual
+              children read physical picture books.
+            </li>
+            <li>
+              Directed the team’s technical development and coordinated its transition from a course prototype to a
+              research submission to the CHI 2026 workshop on Science and Technology for Augmenting Reading (STAR).
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Research Experience</h2>
+      <div class="cv-body">
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">AIoT Lab, Seoul National University</span>
+            <span class="cv-entry-date">Jul. 2025–Present</span>
+          </div>
+          <div class="cv-entry-role">Research Intern, then Graduate Researcher</div>
+          <ul>
+            <li>Contributed to the live MobiSys 2026 demo of adaptive camera sensing for robot perception.</li>
+            <li>
+              Wrote an image-captioning annotation protocol, collected annotations, and resolved disagreements to
+              support evaluation of adaptive sensing.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">Human-Centered Computer Systems Lab, SNU</span>
+            <span class="cv-entry-date">Dec. 2024–Apr. 2025</span>
+          </div>
+          <div class="cv-entry-role">Research Intern (lab director: Youngki Lee)</div>
+          <ul>
+            <li>
+              Used optical flow to update the input crop for 6D object tracking in XR when fast motion moved the target
+              outside the previous pose’s crop.
+            </li>
+            <li>
+              Proposed using depth order to exclude occluded features, compared the tracker with FoundationPose, and
+              presented the work in a lab seminar.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">Computing and Memory Architecture Lab, SNU</span>
+            <span class="cv-entry-date">Dec. 2023–Jun. 2024</span>
+          </div>
+          <div class="cv-entry-role">Research Intern (lab director: Sungjoo Yoo)</div>
+          <ul>
+            <li>
+              Studied CUDA and PyTorch implementations of 3D Gaussian Splatting and investigated methods for
+              representing dynamic scenes.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Industry Experience</h2>
+      <div class="cv-body">
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">FriendliAI</span>
+            <span class="cv-entry-date">Jul. 2024–Aug. 2024</span>
+          </div>
+          <div class="cv-entry-role">Technical Writer Intern</div>
+          <ul>
+            <li>
+              Wrote 10 developer tutorials and blog posts on LLM serving and applications, including <a
+                href="https://friendli.ai/blog/ai-agents-function-calling">tool-calling agents</a
+              > and <a href="https://friendli.ai/blog/rag-mongodb-friendli">retrieval-augmented generation</a>.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Teaching and Service</h2>
+      <div class="cv-body">
+        <div>
+          <div class="cv-entry-head">
+            <span class="cv-entry-title">Big Data Fintech AI Advanced Expert Program</span>
+            <span class="cv-entry-date">Jul. 2026</span>
+          </div>
+          <div class="cv-entry-role">Python Instructor, Seoul National University</div>
+        </div>
+        <p>
+          <strong>College Math Mentor</strong>, SNU College of Liberal Studies. Tutored three first-year humanities
+          students and offered individual math sessions. Mar.–Jun. 2022.
+        </p>
+        <p>
+          <strong>Volunteer Tutor</strong>, Seoul YWCA. Taught 87 hours of mathematics and Korean to an elementary
+          school student. Adapted remote lessons with shorter sessions and role-play. Sept. 2021–Aug. 2022.
+        </p>
+        <p>
+          <strong>Store Volunteer</strong>, Beautiful Store, Seocho. Spent 32 hours receiving donations and helping with
+          sales. May–Jul. 2021.
+        </p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Technical Skills</h2>
+      <div class="cv-body">
+        <p><strong>Programming</strong> Python, C, C++, CUDA, Java</p>
+        <p>
+          <strong>Frameworks and tools</strong> PyTorch, TensorFlow Lite, Android, NVIDIA Isaac Sim, Git, Docker, Linux
+        </p>
+      </div>
+    </section>
+
+    <section class="cv-section">
+      <h2>Languages</h2>
+      <div class="cv-body">
+        <p>Korean (native), English (fluent).</p>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

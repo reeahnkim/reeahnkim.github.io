@@ -1,0 +1,123 @@
+import type { APIRoute, GetStaticPaths } from 'astro';
+import { getCollection } from 'astro:content';
+import { readFile } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import satori from 'satori';
+import sharp from 'sharp';
+
+// Share images, rendered at build time: /og/site.png for the site and
+// /og/<project id>.png for each project page.
+
+interface OgProps {
+  eyebrow: string;
+  title: string;
+  description: string;
+}
+
+export const getStaticPaths = (async () => {
+  const projects = await getCollection('projects');
+  return [
+    {
+      params: { slug: 'site' },
+      props: {
+        eyebrow: 'Seoul National University',
+        title: 'Reeahn Kim',
+        description: 'I study how vision models work with cameras.',
+      } satisfies OgProps,
+    },
+    ...projects.map((project) => ({
+      params: { slug: project.id },
+      props: {
+        eyebrow: 'Reeahn Kim · Projects',
+        title: project.data.title,
+        description: project.data.description,
+      } satisfies OgProps,
+    })),
+  ];
+}) satisfies GetStaticPaths;
+
+// Same palette as global.css.
+const COLOR = {
+  bg: '#ffffff',
+  ink: '#222820',
+  muted: '#5a6157',
+  matcha: '#e4efdf',
+  butter: '#fff3bd',
+  green: '#38533b',
+};
+
+const require = createRequire(import.meta.url);
+const font = (path: string) => readFile(require.resolve(path));
+
+// Satori reads WOFF but not WOFF2.
+const [asul, hedvig] = await Promise.all([
+  font('@fontsource/asul/files/asul-latin-400-normal.woff'),
+  font('@fontsource/hedvig-letters-sans/files/hedvig-letters-sans-latin-400-normal.woff'),
+]);
+
+const truncate = (text: string, max: number) =>
+  text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+
+type Node = { type: string; props: { style: Record<string, unknown>; children?: Node | Node[] | string } };
+const div = (style: Record<string, unknown>, children?: Node | Node[] | string): Node => ({
+  type: 'div',
+  props: { style: { display: 'flex', ...style }, children },
+});
+
+export const GET: APIRoute<OgProps> = async ({ props }) => {
+  const { eyebrow, title, description } = props;
+
+  const tree = div(
+    {
+      width: '100%',
+      height: '100%',
+      flexDirection: 'column',
+      backgroundColor: COLOR.bg,
+      color: COLOR.ink,
+      fontFamily: 'Hedvig Letters Sans',
+    },
+    [
+      div(
+        {
+          flex: 1,
+          flexDirection: 'column',
+          justifyContent: 'space-between',
+          padding: '76px 88px 68px',
+        },
+        [
+          div({ alignItems: 'center', gap: 18, fontSize: 30, color: COLOR.muted }, [
+            div(
+              {
+                width: 36,
+                height: 36,
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderRadius: 18,
+                backgroundColor: COLOR.green,
+              },
+              div({ width: 12, height: 12, borderRadius: 6, backgroundColor: COLOR.butter }),
+            ),
+            div({}, eyebrow),
+          ]),
+          div({ flexDirection: 'column', gap: 26 }, [
+            div({ fontFamily: 'Asul', fontSize: title.length > 24 ? 68 : 92, lineHeight: 1.1 }, title),
+            div({ maxWidth: 1000, fontSize: 36, lineHeight: 1.4, color: COLOR.muted }, truncate(description, 130)),
+          ]),
+        ],
+      ),
+      div({ height: 18, backgroundColor: COLOR.matcha }),
+    ],
+  );
+
+  const svg = await satori(tree as Parameters<typeof satori>[0], {
+    width: 1200,
+    height: 630,
+    fonts: [
+      { name: 'Asul', data: asul, weight: 400, style: 'normal' },
+      { name: 'Hedvig Letters Sans', data: hedvig, weight: 400, style: 'normal' },
+    ],
+  });
+
+  const png = await sharp(Buffer.from(svg)).png().toBuffer();
+  return new Response(new Uint8Array(png), { headers: { 'Content-Type': 'image/png' } });
+};

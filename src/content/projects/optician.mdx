@@ -1,0 +1,41 @@
+---
+title: Optician
+description: An LLM-guided search pipeline for finding rules that pick among existing exposures for image classification.
+question: Can we search for the rule that picks an exposure, instead of designing it by hand?
+period: 2026
+role: Project lead
+order: 2
+---
+
+Given several exposures of the same scene, which one should a vision model see?
+Optician searches for the rule that picks it.
+
+Richard Sutton’s *The Bitter Lesson* argues that general methods that scale with computation, search and learning, overtook hand-built methods in chess, Go and computer vision.
+I wanted to know whether the system around a model could be searched for too.
+
+## What I built
+
+I designed and implemented an iterative search pipeline.
+A rule takes several exposures of the same scene and picks one to pass to an image classifier or a vision-language model.
+LLM agents propose and code these rules, and feedback from the vision model shapes the next proposal.
+
+## One iteration
+
+<ol class="steps">
+  <li><strong>Propose.</strong> A meta-agent LLM proposes an exposure-selection rule.</li>
+  <li><strong>Implement.</strong> A coding agent turns the rule into code.</li>
+  <li><strong>Evaluate.</strong> An evaluator scores the rule on a search set, with feedback from the vision model.</li>
+  <li><strong>Feed back.</strong> The score and the rule’s pseudocode go into an archive, which returns to the meta-agent as context for its next proposal.</li>
+</ol>
+
+<p class="callout">A logged example of one iteration is to come.</p>
+
+## What I learned
+
+Check the baseline before trusting the comparison.
+Auto-exposure was the baseline I cared about most, and the auto-exposure images in our dataset turned out to be corrupted.
+So I could not tell whether the search had beaten it.
+
+That left me with a different question.
+Auto-exposure already meters for a region of interest, so why try to beat it instead of letting the model aim it?
+That question became [Nunchi](/projects/nunchi/).

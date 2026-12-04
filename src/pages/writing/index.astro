@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, isoDate } from '../../lib/date';
+
+const articles = (await getCollection('writing')).sort(
+  (a, b) => a.data.publishDate.valueOf() - b.data.publishDate.valueOf(),
+);
+
+// One dated list per outlet, in order of each outlet's first article.
+const outlets = [...new Set(articles.map((article) => article.data.outlet))];
+---
+
+<BaseLayout
+  title="Writing"
+  description="Developer tutorials Reeahn Kim wrote at FriendliAI on using language models, tools, and retrieval in real applications."
+>
+  <div class="page">
+    <h1>Writing</h1>
+    <p class="lede section-intro" style="margin-top: 1.1rem">
+      Developer tutorials I wrote at FriendliAI on using language models, tools, and retrieval in real applications.
+    </p>
+
+    {
+      outlets.map((outlet) => (
+        <section class="section archive-group" aria-labelledby={`outlet-${outlet}`}>
+          <h2 id={`outlet-${outlet}`} class="section-title">
+            {outlet}
+          </h2>
+          <ul class="item-list dated-list">
+            {articles
+              .filter((article) => article.data.outlet === outlet)
+              .map((article) => (
+                <li>
+                  <time datetime={isoDate(article.data.publishDate)}>{formatDate(article.data.publishDate)}</time>
+                  <a href={article.data.url}>{article.data.title}</a>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>
