@@ -508,45 +508,6 @@ h1 + .prose {
   background: var(--matcha);
 }
 
-.steps {
-  padding: 0;
-  counter-reset: step;
-  list-style: none;
-}
-
-.steps > li {
-  position: relative;
-  padding: 0 0 1.1rem 2.6rem;
-  counter-increment: step;
-}
-
-.steps > li::before {
-  content: counter(step);
-  position: absolute;
-  top: 0.1rem;
-  left: 0;
-  display: grid;
-  width: 1.75rem;
-  height: 1.75rem;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--matcha);
-  font-size: 0.9375rem;
-}
-
-.steps > li:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  top: 2.15rem;
-  bottom: 0.15rem;
-  left: 0.85rem;
-  border-left: 1px solid var(--rule);
-}
-
-.steps > li + li {
-  margin-top: 0;
-}
-
 .credits {
   margin-top: 3rem;
   padding-top: 1.25rem;

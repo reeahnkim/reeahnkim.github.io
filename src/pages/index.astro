@@ -14,7 +14,7 @@ import brownModel from '../assets/nunchi/brown-model-directed.jpg';
 const nunchi = await getEntry('projects', 'nunchi');
 if (!nunchi) throw new Error('Missing src/content/projects/nunchi.mdx');
 
-const moreProjects = (await getCollection('projects', ({ id }) => ['optician', 'storybridge'].includes(id))).sort(
+const moreProjects = (await getCollection('projects', ({ id }) => ['storybridge'].includes(id))).sort(
   (a, b) => a.data.order - b.data.order,
 );
 
