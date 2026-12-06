@@ -20,7 +20,7 @@ export const getStaticPaths = (async () => {
     {
       params: { slug: 'site' },
       props: {
-        eyebrow: 'Seoul National University',
+        eyebrow: new URL(import.meta.env.SITE).host,
         title: 'Reeahn Kim',
         description: 'I study how vision models work with cameras.',
       } satisfies OgProps,
