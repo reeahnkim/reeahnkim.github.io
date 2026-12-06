@@ -156,11 +156,28 @@ strong {
 
 /* Home: the About section, then lists of work, all on one page. */
 
+/* The home page, after hyunsungcho.com: a wider column on a soft background,
+   with the important things together in one box at the top. */
+:root:has(.page.home) {
+  --measure: 68rem;
+  --bg: #f5f7fd;
+}
+
+.home-card {
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgb(17 24 69 / 0.04),
+    0 12px 32px -16px rgb(17 24 69 / 0.16);
+}
+
 .home-about {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: start;
-  gap: 2.25rem;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 /* The whole photo, never cropped. */
@@ -186,6 +203,8 @@ strong {
 
 .about-text {
   margin-top: 1.4rem;
+  font-size: 1.125rem;
+  line-height: 1.7;
 }
 
 .about-text > * + * {
@@ -232,10 +251,15 @@ strong {
 
 .entry {
   display: grid;
-  grid-template-columns: 9rem minmax(0, 1fr);
+  grid-template-columns: 11rem minmax(0, 1fr);
   align-items: start;
-  gap: 1.25rem;
-  padding-block: 1.1rem;
+  gap: 1.5rem;
+  padding-block: 1.25rem;
+}
+
+/* Keeps descriptions to a comfortable line length in the wider column. */
+.entry > div {
+  max-width: 48rem;
 }
 
 .entry + .entry {
@@ -359,7 +383,18 @@ strong {
 /* Project page: a paper set as a web page, in a narrower reading column. */
 
 .page.paper {
-  --measure: 42rem;
+  /* About 75 characters a line at the body size. */
+  --measure: 40rem;
+  /* Figures run wider than the text when there is room, so their small labels stay legible. */
+  --figure-width: min(50rem, 100vw - 2 * var(--gutter));
+}
+
+.paper p {
+  line-height: 1.7;
+}
+
+.paper-header {
+  margin-bottom: 2.5rem;
 }
 
 .back-link {
@@ -375,40 +410,85 @@ strong {
   text-decoration: underline;
 }
 
+/* The title: the project's name on its own line, then the rest of the paper's title. */
 .paper h1 {
-  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem);
-  line-height: 1.2;
+  font-size: clamp(2rem, 1.6rem + 1.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.paper-name,
+.paper-subtitle {
+  display: block;
+}
+
+.paper-subtitle {
+  margin-top: 0.45rem;
+  font-size: 0.62em;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.005em;
+  text-wrap: balance;
+}
+
+.paper-links {
+  margin-top: 1.25rem;
+}
+
+/* The abstract and keywords sit apart from the numbered sections. */
+.paper-abstract {
+  padding: 1.35rem 1.5rem 1.5rem;
+  border-radius: 12px;
+  background: var(--mist);
+}
+
+.paper .paper-abstract h2 {
+  margin-top: 0;
+  color: var(--ink-muted);
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paper .paper-abstract p + h2 {
+  margin-top: 1.25rem;
+}
+
+.paper .paper-abstract h2 + p {
+  margin-top: 0.35rem;
 }
 
 .paper h2 {
-  margin-top: 2.5rem;
-  font-size: 1.375rem;
+  margin-top: 3rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
 }
 
 .paper h3 {
-  margin-top: 1.9rem;
-  font-size: 1.125rem;
+  margin-top: 2.25rem;
+  font-size: 1.1875rem;
+  line-height: 1.3;
 }
 
 .paper :is(h2, h3) + p {
-  margin-top: 0.7rem;
+  margin-top: 0.75rem;
 }
 
 .paper p + p {
-  margin-top: 1rem;
+  margin-top: 1em;
 }
 
+/* Section numbers read as part of the heading, a step lighter. */
 .sec-num {
-  display: inline-block;
-  min-width: 1.6em;
-}
-
-h3 .sec-num {
-  min-width: 2.3em;
+  margin-right: 0.3em;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .paper-figure {
-  margin-block: 2rem;
+  width: var(--figure-width);
+  margin-block: 2.5rem;
+  margin-inline: calc((100% - var(--figure-width)) / 2);
 }
 
 .paper-figure img {
@@ -417,8 +497,10 @@ h3 .sec-num {
   height: auto;
 }
 
+/* Captions keep to the text column even under a wider figure. */
 .paper-figure figcaption {
-  margin-top: 0.8rem;
+  width: min(100%, var(--measure));
+  margin: 0.9rem auto 0;
   color: var(--ink-muted);
   font-size: 0.9375rem;
   line-height: 1.55;
@@ -473,6 +555,10 @@ h3 .sec-num {
   .dated-list > li {
     grid-template-columns: 1fr;
     gap: 0.1rem;
+  }
+
+  .paper-abstract {
+    padding: 1.1rem 1.15rem 1.2rem;
   }
 }
 

@@ -18,24 +18,33 @@ const description =
 
 <BaseLayout title="StoryBridge" description={description} ogType="article">
   <article class="page paper">
-    <a class="back-link" href={withBase('/')}>← Reeahn Kim</a>
+    <header class="paper-header">
+      <a class="back-link" href={withBase('/')}>← Reeahn Kim</a>
+      <h1>
+        <span class="paper-name">StoryBridge:</span>{' '}
+        <span class="paper-subtitle">Augmenting Picture Books as Material Anchors for Multilingual Reading</span>
+      </h1>
+      {showTodo && <p class="todo">Author names go here, if you want them on the page.</p>}
+      <ul class="pill-row paper-links" aria-label="Links">
+        <li><a class="pill" href="https://github.com/snuhcs-course/swpp-2025-project-team-09">GitHub</a></li>
+      </ul>
+    </header>
 
-    <h1>StoryBridge: Augmenting Picture Books as Material Anchors for Multilingual Reading</h1>
-    {showTodo && <p class="todo">Author names go here, if you want them on the page.</p>}
+    <section class="paper-abstract" aria-labelledby="abstract">
+      <h2 id="abstract">Abstract</h2>
+      <p>
+        Picture books are central to early literacy but are less accessible to multilingual children who are still
+        developing proficiency in the book’s primary language. Existing AI-based solutions often shift the reader’s
+        interaction away from the physical book, disrupting established literacy practices. We present <em>StoryBridge</em>,
+        a tablet-based system that augments physical picture books with multilingual support while preserving the book as
+        the main site of interaction. Through page-level auditory augmentation, StoryBridge sustains children’s agency and
+        engagement while enhancing story comprehension. This work illustrates how generative AI can support multilingual
+        reading while maintaining the centrality of the picture book.
+      </p>
 
-    <h2 id="abstract">Abstract</h2>
-    <p>
-      Picture books are central to early literacy but are less accessible to multilingual children who are still
-      developing proficiency in the book’s primary language. Existing AI-based solutions often shift the reader’s
-      interaction away from the physical book, disrupting established literacy practices. We present <em>StoryBridge</em>,
-      a tablet-based system that augments physical picture books with multilingual support while preserving the book as
-      the main site of interaction. Through page-level auditory augmentation, StoryBridge sustains children’s agency and
-      engagement while enhancing story comprehension. This work illustrates how generative AI can support multilingual
-      reading while maintaining the centrality of the picture book.
-    </p>
-
-    <h2 id="keywords">Keywords</h2>
-    <p>Multilingual Literacy, Generative AI, Material Anchors</p>
+      <h2 id="keywords">Keywords</h2>
+      <p>Multilingual Literacy, Generative AI, Material Anchors</p>
+    </section>
 
     <h2 id="introduction"><span class="sec-num">1</span> Introduction</h2>
     <p>
@@ -110,7 +119,7 @@ const description =
         src={figure1}
         alt=""
         widths={[640, 960, 1344, 2101]}
-        sizes="(max-width: 46rem) 100vw, 42rem"
+        sizes="(max-width: 54rem) 100vw, 50rem"
       />
       <figcaption>
         <strong>Figure 1:</strong> StoryBridge’s interfaces. (a) Voice selection interface, through which children can
@@ -180,7 +189,7 @@ const description =
         src={figure2}
         alt=""
         widths={[640, 960, 1344, 1584]}
-        sizes="(max-width: 46rem) 100vw, 42rem"
+        sizes="(max-width: 54rem) 100vw, 50rem"
       />
       <figcaption>
         <strong>Figure 2:</strong> StoryBridge interaction cycle. (a) I Choose: Spontaneously picking any physical book.
