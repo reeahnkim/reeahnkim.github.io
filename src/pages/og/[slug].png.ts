@@ -49,10 +49,11 @@ const COLOR = {
 const require = createRequire(import.meta.url);
 const font = (path: string) => readFile(require.resolve(path));
 
+// Inter stands in for the system font the site uses, which can't be bundled.
 // Satori reads WOFF but not WOFF2.
-const [asul, hedvig] = await Promise.all([
-  font('@fontsource/asul/files/asul-latin-400-normal.woff'),
-  font('@fontsource/hedvig-letters-sans/files/hedvig-letters-sans-latin-400-normal.woff'),
+const [interRegular, interSemibold] = await Promise.all([
+  font('@fontsource/inter/files/inter-latin-400-normal.woff'),
+  font('@fontsource/inter/files/inter-latin-600-normal.woff'),
 ]);
 
 const truncate = (text: string, max: number) =>
@@ -66,6 +67,7 @@ const div = (style: Record<string, unknown>, children?: Node | Node[] | string):
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {
   const { eyebrow, title, description } = props;
+  const titleSize = title.length > 24 ? 68 : 92;
 
   const tree = div(
     {
@@ -74,7 +76,7 @@ export const GET: APIRoute<OgProps> = async ({ props }) => {
       flexDirection: 'column',
       backgroundColor: COLOR.bg,
       color: COLOR.ink,
-      fontFamily: 'Hedvig Letters Sans',
+      fontFamily: 'Inter',
     },
     [
       div(
@@ -100,7 +102,7 @@ export const GET: APIRoute<OgProps> = async ({ props }) => {
             div({}, eyebrow),
           ]),
           div({ flexDirection: 'column', gap: 26 }, [
-            div({ fontFamily: 'Asul', fontSize: title.length > 24 ? 68 : 92, lineHeight: 1.1 }, title),
+            div({ fontSize: titleSize, fontWeight: 600, letterSpacing: -0.02 * titleSize, lineHeight: 1.1 }, title),
             div({ maxWidth: 1000, fontSize: 36, lineHeight: 1.4, color: COLOR.muted }, truncate(description, 130)),
           ]),
         ],
@@ -113,8 +115,8 @@ export const GET: APIRoute<OgProps> = async ({ props }) => {
     width: 1200,
     height: 630,
     fonts: [
-      { name: 'Asul', data: asul, weight: 400, style: 'normal' },
-      { name: 'Hedvig Letters Sans', data: hedvig, weight: 400, style: 'normal' },
+      { name: 'Inter', data: interRegular, weight: 400, style: 'normal' },
+      { name: 'Inter', data: interSemibold, weight: 600, style: 'normal' },
     ],
   });
 
