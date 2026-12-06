@@ -2,6 +2,8 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../lib/url';
 import { CONTACT } from '../../consts';
+import Figure from '../../components/Figure.astro';
+import aquarium from '../../assets/about/aquarium.jpg';
 ---
 
 <BaseLayout
@@ -11,6 +13,7 @@ import { CONTACT } from '../../consts';
   <div class="page">
     <h1>About</h1>
     <div class="prose">
+      <Figure items={[{ src: aquarium, alt: 'Reeahn Kim' }]} />
       <p class="lede">I study how vision models work with cameras.</p>
       <p>
         My interests are active perception, computational imaging and on-device vision–language models. I earned my
