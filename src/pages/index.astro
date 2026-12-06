@@ -1,31 +1,98 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+// The whole site on one page: About, Projects, Demos, Workshop Papers, Writing,
+// and Recognitions & Service. Every sentence here is Reeahn's own writing, checked
+// only for grammar and spelling. Text still to come shows as a dashed
+// placeholder in `npm run dev` and is left out of the built site.
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import BoxLegend from '../components/BoxLegend.astro';
+import Entry from '../components/Entry.astro';
 import StructuredData from '../components/StructuredData.astro';
 import { withBase } from '../lib/url';
 import { formatDate, isoDate } from '../lib/date';
-import { CONTACT, NUNCHI_SWEEP_URL } from '../consts';
-import portrait from '../assets/portrait.jpg';
-import brownWhole from '../assets/nunchi/brown-whole-frame.jpg';
-import brownModel from '../assets/nunchi/brown-model-directed.jpg';
+import { CONTACT, CV_URL } from '../consts';
+import * as about from '../content/about.md';
+import aquarium from '../assets/about/aquarium.jpg';
+import nunchiThumb from '../assets/nunchi/brown-model-directed.jpg';
+import storybridgeThumb from '../assets/storybridge/interaction-cycle.jpg';
+import atiThumb from '../assets/ati/setup.jpg';
 
-const nunchi = await getEntry('projects', 'nunchi');
-if (!nunchi) throw new Error('Missing src/content/projects/nunchi.mdx');
+const showTodo = import.meta.env.DEV;
+const hasAbout = about.rawContent().trim().length > 0;
+// The CV button appears once the PDF is in public/.
+const hasCv = existsSync(join(process.cwd(), 'public', CV_URL));
 
-const moreProjects = (await getCollection('projects', ({ id }) => ['storybridge'].includes(id))).sort(
-  (a, b) => a.data.order - b.data.order,
+const projects = [
+  {
+    title: 'Nunchi',
+    image: nunchiThumb,
+    role: 'Project Lead',
+    period: '2026–Present',
+    description:
+      'Nunchi is an ongoing active perception project working with vision-language models and mobile camera APIs. The system aims to support fast and accurate model inference via exposure tool calling in challenging lighting.',
+    links: [{ label: 'Website', href: 'https://reeahnkim.github.io/nunchi/' }],
+  },
+  {
+    title: 'StoryBridge',
+    image: storybridgeThumb,
+    role: 'Team Lead',
+    period: '2026',
+    description:
+      'StoryBridge is a Human-Computer Interaction project working with multilingual children. The system supports real-time audio translations of picture books.',
+    links: [{ label: 'Website', href: withBase('/projects/storybridge/') }],
+  },
+];
+
+const demos = [
+  {
+    title: 'Demo: Artificial Tripartite Intelligence, A Bio-Inspired Sensor-First Architecture for Physical AI',
+    image: atiThumb,
+    authors: ['Subeom Park', 'You Rim Choi', 'Reeahn Kim', 'GiHyeon Kim', 'Hyung-Sin Kim'],
+    venue: 'ACM MobiSys Companion, 2026',
+    links: [
+      { label: 'Paper', href: 'https://doi.org/10.1145/3812835.3814979' },
+      { label: 'Website', href: 'https://reeahnkim.github.io/ati/' },
+      { label: 'Video', href: 'https://youtu.be/ck4-pPziEZ0' },
+    ],
+  },
+];
+
+const papers = [
+  {
+    title: 'Organized Plasticity for Cost-Bounded Continual Adaptation',
+    authors: ['You Rim Choi', 'Subeom Park', 'Reeahn Kim', 'Hyung-Sin Kim'],
+    venue: 'ICML Workshop on Continual Adaptation at Scale (CATS), 2026. Poster',
+    links: [{ label: 'Paper', href: 'https://openreview.net/forum?id=KFZAi2vIRK' }],
+  },
+];
+
+// Published articles from src/content/writing.json, newest first.
+const writing = (await getCollection('writing')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf(),
 );
 
-const featuredWriting = (await getCollection('writing', ({ data }) => data.featured)).sort(
-  (a, b) => a.data.publishDate.valueOf() - b.data.publishDate.valueOf(),
-);
+// Entries from the CV. Keep them in step with the PDF.
+const awards = [
+  'B.S. cum laude, Seoul National University, 2026',
+  'Kwanjeong Foundation Scholarship, 2023',
+  'Merit Scholarships, Seoul National University, Fall 2021, Spring 2022, and Fall 2022',
+  'Outstanding Volunteer Award, SNU Institute for Global Social Responsibility, 2021',
+];
+
+const service = [
+  'Python Instructor, Big Data Fintech AI Advanced Expert Program, Seoul National University, 2026',
+  'College Math Mentor, SNU College of Liberal Studies, 2022',
+  'Volunteer Tutor, Seoul YWCA, 2021–2022',
+  'Store Volunteer, Beautiful Store, Seocho, 2021',
+];
 
 const person = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Reeahn Kim',
+  alternateName: '김리안',
   url: new URL(withBase('/'), Astro.site).href,
   alumniOf: { '@type': 'CollegeOrUniversity', name: 'Seoul National University' },
   sameAs: [CONTACT.scholar, CONTACT.github],
@@ -35,92 +102,80 @@ const person = {
 <BaseLayout>
   <StructuredData slot="head" schema={person} />
 
-  <div class="page">
-    <section class="intro" aria-labelledby="name">
-      <div>
-        <h1 id="name">Reeahn Kim</h1>
-        <p class="lede">Hi, I’m Reeahn Kim. I study how vision models work with cameras.</p>
-      </div>
+  <div class="page home">
+    <section id="about" class="home-about" aria-labelledby="name">
       <Image
-        class="portrait"
-        src={portrait}
+        class="about-photo"
+        src={aquarium}
         alt="Reeahn Kim"
-        width={192}
-        height={192}
-        widths={[192, 288, 384, 480]}
-        sizes="(max-width: 36rem) 9rem, 12rem"
+        widths={[240, 360, 480, 720, 960]}
+        sizes="(max-width: 40rem) 100vw, 20rem"
         loading="eager"
       />
-    </section>
-
-    <section class="section" aria-labelledby="projects">
-      <h2 id="projects" class="section-title">Projects</h2>
-
-      <figure class="feature">
-        <div class="feature-head">
-          <h3><a href={withBase('/projects/nunchi/')}>{nunchi.data.title}</a></h3>
-          <p>{nunchi.data.description}</p>
-        </div>
-        <div class="fig-grid" style="--cols: 2" data-stack>
-          <div class="fig-item">
-            <p class="fig-label">Exposed for the whole frame</p>
-            <Image
-              src={brownWhole}
-              alt="A dark corner with a tote bag, a golf bag and a backpack. A magenta box marks a brown ball in the shadow, and a larger yellow box, the model’s first answer, only partly covers it."
-              sizes="(min-width: 46rem) 21rem, 100vw"
-            />
-          </div>
-          <div class="fig-item">
-            <p class="fig-label">Exposed for the model’s box</p>
-            <Image
-              src={brownModel}
-              alt="The same corner, exposed for the cyan box the model chose. The brown ball is now visible, and the model’s yellow answer boxes it tightly."
-              sizes="(min-width: 46rem) 21rem, 100vw"
-            />
-          </div>
-        </div>
-        <BoxLegend />
-        <figcaption>
-          <p class="caption-title">Same scene, two exposures</p>
-          <p>
-            Asked to locate the brown object, the model picks a region in the dark corner, and the camera meters on
-            it for a second photo.
-          </p>
-          <p class="link-row">
-            <a href={withBase('/projects/nunchi/')}>About the project</a>
-            <a href={NUNCHI_SWEEP_URL}>Try the metering sweep</a>
-          </p>
-        </figcaption>
-      </figure>
-
-      <ul class="item-list">
+      <div>
+        <h1 id="name">Reeahn Kim <span class="name-ko" lang="ko">김리안</span></h1>
+        <ul class="pill-row" aria-label="Links">
+          {hasCv && <li><a class="pill" href={CV_URL}>CV</a></li>}
+          <li><a class="pill" href={CONTACT.scholar}>Google Scholar</a></li>
+          <li><a class="pill" href={CONTACT.github}>GitHub</a></li>
+          <li><a class="pill" href={`mailto:${CONTACT.email}`}>Email</a></li>
+        </ul>
         {
-          moreProjects.map((project) => (
-            <li>
-              <a class="item-title" href={withBase(`/projects/${project.id}/`)}>
-                {project.data.title}
-              </a>
-              <p class="item-desc">{project.data.description}</p>
-            </li>
-          ))
+          hasAbout ? (
+            <div class="about-text">
+              <about.Content />
+            </div>
+          ) : (
+            showTodo && <p class="todo">Your About text goes here, in your own words.</p>
+          )
         }
-      </ul>
-      <p class="more"><a href={withBase('/projects/')}>All projects</a></p>
+      </div>
     </section>
 
-    <section class="section" aria-labelledby="writing">
-      <h2 id="writing" class="section-title">Writing</h2>
-      <ul class="item-list dated-list">
+    <section id="projects" class="home-section" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+      {projects.map((item) => <Entry {...item} />)}
+    </section>
+
+    <section id="demos" class="home-section" aria-labelledby="demos-title">
+      <h2 id="demos-title">Demos</h2>
+      {demos.map((item) => <Entry {...item} />)}
+    </section>
+
+    <section id="papers" class="home-section" aria-labelledby="papers-title">
+      <h2 id="papers-title">Workshop Papers</h2>
+      {papers.map((item) => <Entry {...item} />)}
+    </section>
+
+    <section id="writing" class="home-section" aria-labelledby="writing-title">
+      <h2 id="writing-title">Writing</h2>
+      <ul class="dated-list">
         {
-          featuredWriting.map((article) => (
+          writing.map((article) => (
             <li>
               <time datetime={isoDate(article.data.publishDate)}>{formatDate(article.data.publishDate)}</time>
-              <a href={article.data.url}>{article.data.title}</a>
+              <span>
+                <a href={article.data.url}>{article.data.title}</a>
+                <span class="outlet">{article.data.outlet}</span>
+              </span>
             </li>
           ))
         }
       </ul>
-      <p class="more"><a href={withBase('/writing/')}>All writing</a></p>
+    </section>
+
+    <section id="recognitions" class="home-section" aria-labelledby="recognitions-title">
+      <h2 id="recognitions-title">Recognitions &amp; Service</h2>
+      <div class="recognitions">
+        <div>
+          <h3>Awards &amp; Honors</h3>
+          <ul>{awards.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Teaching &amp; Service</h3>
+          <ul>{service.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
     </section>
   </div>
 </BaseLayout>

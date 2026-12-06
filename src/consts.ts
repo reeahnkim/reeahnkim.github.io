@@ -1,7 +1,7 @@
 // Site-wide settings. Pages, the footer and the share images read from here.
 
 export const SITE = {
-  /** Site name, used in the header, <title> and og:site_name. */
+  /** Site name, used in <title> and og:site_name. */
   title: 'Reeahn Kim',
   /** Default meta description for pages that don't set their own. */
   description: 'Reeahn Kim studies how vision models work with cameras.',
@@ -15,12 +15,5 @@ export const CONTACT = {
   github: 'https://github.com/reeahnkim',
 } as const;
 
-/** Header navigation. `href` is relative to the site root. */
-export const NAV_ITEMS = [
-  { href: '/projects/', label: 'Projects' },
-  { href: '/writing/', label: 'Writing' },
-  { href: '/about/', label: 'About' },
-  { href: '/cv/', label: 'CV' },
-] as const;
-
-export const NUNCHI_SWEEP_URL = 'https://reeahnkim.github.io/nunchi/metering-sweep.html';
+/** The CV as a PDF in public/, relative to the site root. */
+export const CV_URL = '/Reeahn_Kim_CV.pdf';

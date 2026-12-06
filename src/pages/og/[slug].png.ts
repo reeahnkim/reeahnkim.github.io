@@ -1,12 +1,11 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
-import { getCollection } from 'astro:content';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
+import { join } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
 
-// Share images, rendered at build time: /og/site.png for the site and
-// /og/<project id>.png for each project page.
+// The share image for the site, rendered at build time as /og/site.png.
 
 interface OgProps {
   eyebrow: string;
@@ -15,7 +14,6 @@ interface OgProps {
 }
 
 export const getStaticPaths = (async () => {
-  const projects = await getCollection('projects');
   return [
     {
       params: { slug: 'site' },
@@ -25,25 +23,15 @@ export const getStaticPaths = (async () => {
         description: 'I study how vision models work with cameras.',
       } satisfies OgProps,
     },
-    ...projects.map((project) => ({
-      params: { slug: project.id },
-      props: {
-        eyebrow: 'Reeahn Kim · Projects',
-        title: project.data.title,
-        description: project.data.description,
-      } satisfies OgProps,
-    })),
   ];
 }) satisfies GetStaticPaths;
 
 // Same palette as global.css.
 const COLOR = {
   bg: '#ffffff',
-  ink: '#222820',
-  muted: '#5a6157',
-  matcha: '#e4efdf',
-  butter: '#fff3bd',
-  green: '#38533b',
+  ink: '#111845',
+  muted: '#4b5487',
+  aqua: '#def4fd',
 };
 
 const require = createRequire(import.meta.url);
@@ -56,13 +44,23 @@ const [interRegular, interSemibold] = await Promise.all([
   font('@fontsource/inter/files/inter-latin-600-normal.woff'),
 ]);
 
+// Reeahn's RA logo, from the same file as the home-screen icon. The build runs from the site root.
+const logo = `data:image/png;base64,${(await readFile(join(process.cwd(), 'public', 'apple-touch-icon.png'))).toString('base64')}`;
+
 const truncate = (text: string, max: number) =>
   text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
 
-type Node = { type: string; props: { style: Record<string, unknown>; children?: Node | Node[] | string } };
+type Node = {
+  type: string;
+  props: { style: Record<string, unknown>; children?: Node | Node[] | string; [attr: string]: unknown };
+};
 const div = (style: Record<string, unknown>, children?: Node | Node[] | string): Node => ({
   type: 'div',
   props: { style: { display: 'flex', ...style }, children },
+});
+const img = (src: string, size: number): Node => ({
+  type: 'img',
+  props: { src, width: size, height: size, style: {} },
 });
 
 export const GET: APIRoute<OgProps> = async ({ props }) => {
@@ -88,17 +86,7 @@ export const GET: APIRoute<OgProps> = async ({ props }) => {
         },
         [
           div({ alignItems: 'center', gap: 18, fontSize: 30, color: COLOR.muted }, [
-            div(
-              {
-                width: 36,
-                height: 36,
-                alignItems: 'center',
-                justifyContent: 'center',
-                borderRadius: 18,
-                backgroundColor: COLOR.green,
-              },
-              div({ width: 12, height: 12, borderRadius: 6, backgroundColor: COLOR.butter }),
-            ),
+            img(logo, 48),
             div({}, eyebrow),
           ]),
           div({ flexDirection: 'column', gap: 26 }, [
@@ -107,7 +95,7 @@ export const GET: APIRoute<OgProps> = async ({ props }) => {
           ]),
         ],
       ),
-      div({ height: 18, backgroundColor: COLOR.matcha }),
+      div({ height: 18, backgroundColor: COLOR.aqua }),
     ],
   );
 

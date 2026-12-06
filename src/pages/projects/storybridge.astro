@@ -1,0 +1,363 @@
+---
+// StoryBridge's project page: Reeahn's paper on it, word for word, from
+// StoryBridge.pdf (the anonymous submission version). Only the ACM template
+// text is left out: the "Anonymous Author(s)" placeholder, the reference
+// format, the copyright block and the running heads. The figures are cut from
+// the PDF as they appear there. Do not edit the wording.
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { withBase } from '../../lib/url';
+import figure1 from '../../assets/storybridge/paper-figure-1.png';
+import figure2 from '../../assets/storybridge/paper-figure-2.jpg';
+
+const showTodo = import.meta.env.DEV;
+// Reeahn's own one-line description from the home page.
+const description =
+  'StoryBridge is a Human-Computer Interaction project working with multilingual children. The system supports real-time audio translations of picture books.';
+---
+
+<BaseLayout title="StoryBridge" description={description} ogType="article">
+  <article class="page paper">
+    <a class="back-link" href={withBase('/')}>← Reeahn Kim</a>
+
+    <h1>StoryBridge: Augmenting Picture Books as Material Anchors for Multilingual Reading</h1>
+    {showTodo && <p class="todo">Author names go here, if you want them on the page.</p>}
+
+    <h2 id="abstract">Abstract</h2>
+    <p>
+      Picture books are central to early literacy but are less accessible to multilingual children who are still
+      developing proficiency in the book’s primary language. Existing AI-based solutions often shift the reader’s
+      interaction away from the physical book, disrupting established literacy practices. We present <em>StoryBridge</em>,
+      a tablet-based system that augments physical picture books with multilingual support while preserving the book as
+      the main site of interaction. Through page-level auditory augmentation, StoryBridge sustains children’s agency and
+      engagement while enhancing story comprehension. This work illustrates how generative AI can support multilingual
+      reading while maintaining the centrality of the picture book.
+    </p>
+
+    <h2 id="keywords">Keywords</h2>
+    <p>Multilingual Literacy, Generative AI, Material Anchors</p>
+
+    <h2 id="introduction"><span class="sec-num">1</span> Introduction</h2>
+    <p>
+      Children in multilingual households often face barriers when engaging with picture books that are written in a
+      language they are not yet proficient in. Most physical books are published in the dominant local language,
+      limiting accessibility to linguistically diverse children. As a result, children may struggle to understand words
+      and sentences during reading, hindering their ability to follow unfolding events, characters, and relationships
+      within a story.
+    </p>
+    <p>
+      Many existing AI-based reading support systems rely on predigitized book content, requiring books to be uploaded
+      prior to interaction [1, 4, 6]. This requirement limits children’s agency in selecting books and prevents
+      immediate page-level linguistic support, making it difficult to provide timely assistance when linguistic
+      breakdowns disrupt children’s narrative understanding.
+    </p>
+    <p>
+      Moreover, these approaches often abstract away the spatial and material structure of picture books. Elements such
+      as page layout, illustrations, and surrounding text jointly contribute to narrative interpretation during reading
+      [3]. From a distributed cognition perspective, physical objects serve as material anchors that coordinate
+      perception, action, and meaning-making [5]. When linguistic support is provided without grounding it in the
+      physical artifact, this anchoring function in narrative understanding is weakened. These limitations highlight the
+      need for systems that integrate real-time linguistic support while preserving the physical book as the central
+      material anchor for meaning-making.
+    </p>
+    <p>
+      To address this challenge, we developed <em>StoryBridge</em>, a tablet-based system for children aged 3–8 that
+      supports multilingual reading with physical picture books. This work contributes: (1) the design and
+      implementation of StoryBridge, a system that integrates generative AI to support multilingual reading with
+      physical books; (2) an exploration of physical books as material anchors, identifying how their tactile and
+      spatial properties coordinate meaning-making while empowering children’s agency through independent book
+      selection and personalized narration; and (3) strategies for designing AI systems that minimize latency and
+      ensure safe, context-aware translation for young readers.
+    </p>
+
+    <h2 id="design"><span class="sec-num">2</span> Design of StoryBridge</h2>
+    <p>
+      Beyond serving as a container for text, the physical picture book is an interactive landscape where children
+      construct meaning through a synergy of tactile and spatial exploration. StoryBridge is designed with the view
+      that both the reading medium and the developmental needs of the reader must be considered together. We explore
+      Physical Books as Material Anchors (2.1), highlighting their tactile and spatial roles in meaning-making, and
+      Designing for Children’s Agency (2.2), emphasizing support for young readers’ developmental needs through choice
+      in book selection and narration.
+    </p>
+
+    <h3 id="material-anchors"><span class="sec-num">2.1</span> Physical Books as Material Anchors</h3>
+    <p>
+      Existing AI-based reading support systems often shift children’s reading experiences away from physical picture
+      books toward screen-centered interactions. Although such systems provide linguistic assistance, they tend to
+      treat books primarily as content to be digitized rather than as interactive artifacts. Children’s interaction
+      with physical picture books involves more than understanding textual content. During reading, children often
+      point to words or illustrations, touch images, and turn pages to regulate the pace of the story. These tactile
+      and spatial interactions actively contribute to narrative understanding by helping children coordinate
+      linguistic input with visual cues and the physical structure of the page. When linguistic assistance is mediated
+      through a screen-centered interface separate from the physical book, these embodied practices can be disrupted,
+      potentially fragmenting how children construct meaning from the story.
+    </p>
+    <p>
+      For multilingual children, the ways in which they construct meaning from a story are especially critical for
+      language development. When linguistic input is partially unfamiliar, children rely more heavily on illustrations,
+      spatial layout, and embodied actions to infer meaning and maintain narrative coherence. The physical picture book
+      therefore serves as a stable reference point that anchors meaning across languages and modalities. StoryBridge
+      preserves the book as the primary site of interaction. Rather than replacing the book with a digital interface,
+      our goal was to augment existing reading practices while keeping the attention anchored on the material
+      artifact. This approach aligns with the theory of material anchors, which emphasizes the role of physical
+      structures as stable external reference points for meaning-making [5]. Consequently, digital support is designed
+      to operate in the background so that the physical book remains central to meaning-making rather than a backdrop
+      for digital content.
+    </p>
+
+    <figure class="paper-figure" id="figure-1">
+      <Image
+        src={figure1}
+        alt=""
+        widths={[640, 960, 1344, 2101]}
+        sizes="(max-width: 46rem) 100vw, 42rem"
+      />
+      <figcaption>
+        <strong>Figure 1:</strong> StoryBridge’s interfaces. (a) Voice selection interface, through which children can
+        choose an expressive narration voice. (b) Augmented reading interface, showing translated overlays on a physical
+        book page. (c) Congratulations interface, providing positive reinforcement and reading statistics. (d) Library
+        interface, where children can review previously read books.
+      </figcaption>
+    </figure>
+
+    <p>
+      Multiple augmentation modalities were explored to achieve this goal. In StoryBridge, visual augmentation was
+      implemented as translated text overlays spatially aligned with the original content at the paragraph level, as
+      illustrated in Figure 1(b). In practice, we observed that these visual overlays tended to obscure key visual
+      elements and weakened the book’s role as a material anchor. We also explored haptic cues as an alternative
+      modality to signal the completion of audio narration, but these required additional physical instrumentation,
+      risking a more complicated reading environment and drawing attention away from the physical book. As a result,
+      we ultimately prioritized audio support as the primary means of augmentation. Audio-based translation and
+      affective narration allow children to continue touching, pointing at, and visually exploring the physical page
+      without redirecting their gaze to the screen. In this sense, audio functions as a peripheral form of support that
+      complements ongoing embodied interaction rather than introducing a new focal layer of visual or tactile demand.
+      Through this design, StoryBridge supports multilingual comprehension while preserving embodied reading practices
+      and the physical book’s role as a material anchor.
+    </p>
+
+    <h3 id="agency"><span class="sec-num">2.2</span> Designing for Children’s Agency</h3>
+    <p>
+      Children’s engagement in picture book reading is shaped not only by linguistic support such as translation and
+      narration, but also by the developmental characteristics of early childhood. While this work focuses on
+      multilingual reading support, multilingual children are still young children whose reading experiences are
+      closely tied to emerging agency and self-relevance. Prior work in early childhood development has shown that
+      young children attend more strongly to information that aligns with how they see themselves [2]. In picture book
+      reading, this self-oriented engagement often appears as a desire to choose what to read and how stories are
+      experienced. Children may express preferences such as selecting specific books or choosing a narration voice
+      that aligns with their sense of self (e.g., preferring a narration voice that matches their own gender). Agency
+      can also surface at the word level, where certain words draw repeated attention over the course of reading.
+      Together, these patterns motivated the design of StoryBridge to support children’s agency through choice and
+      selective attention during reading.
+    </p>
+    <p>
+      Building on the role of agency in children’s reading experiences, we first sought to preserve children’s freedom
+      of choice throughout the reading experience, rather than structuring reading around a predefined book collection.
+      StoryBridge allows children to select any physical book they wish to read, move freely between different books,
+      and scan individual pages of their chosen books as needed, enabling page-by-page interaction and narration, as
+      well as the selection of a preferred narration voice. Through these design choices, we aimed to keep the reading
+      experience as close as possible to physical picture book reading. Beyond supporting choice, StoryBridge also
+      addresses selective attention at the level of individual words. Rather than intervening during reading, the
+      system presents three key vocabulary words at the end of each session, displayed across the child’s languages,
+      allowing multilingual children to revisit and reflect on important words after the story concludes. This
+      approach supports attention to individual words while keeping the primary reading experience centered on the
+      physical book.
+    </p>
+    <p>
+      Figure 1 illustrates StoryBridge’s interfaces, while Figure 2 depicts the interaction cycle. As shown in Figure 2,
+      the reading experience begins with the child independently choosing a physical book (“I Choose”) and briefly
+      introducing it to the tablet (“I Introduce”). During reading, the system provides translated overlays and
+      affective narration while the child’s attention remains anchored on the physical page (“I See and Hear”). The
+      interaction cycle ultimately returns focus to the physical book (“I Explore”), keeping the digital system as
+      peripheral support. Figure 1 illustrates how this interaction is supported through the interface, including
+      options for narration voice selection, the augmented reading view, and a light review of key words after
+      reading. Overtime, books are organized into a library interface for revisiting read books later. Rather than
+      constraining choice through a predefined library, this library is generated through children’s own reading
+      activities, ensuring that agency is exercised at the moment of book selection.
+    </p>
+
+    <figure class="paper-figure" id="figure-2">
+      <Image
+        src={figure2}
+        alt=""
+        widths={[640, 960, 1344, 1584]}
+        sizes="(max-width: 46rem) 100vw, 42rem"
+      />
+      <figcaption>
+        <strong>Figure 2:</strong> StoryBridge interaction cycle. (a) I Choose: Spontaneously picking any physical book.
+        (b) I Introduce: Showing the book to the tablet. (c) I See and Hear: Viewing translated overlays and hearing
+        affective narration. (d) I Explore: Returning focus to the physical book while the system provides peripheral
+        support.
+      </figcaption>
+    </figure>
+
+    <p>
+      The interaction cycle described above also points to opportunities for alternative implementations that further
+      reduce friction while preserving children’s agency. Instead of requiring children to scan individual pages, a
+      future version of StoryBridge could support hands-free interaction by allowing a camera to remain positioned over
+      an open book, while detecting a child’s pointing gestures to identify and read aloud specific regions of the page.
+      Such an approach could allow children to move more fluidly through a book while directing attention to words or
+      passages of interest through natural gestures. Narration could also be extended through personalized voice
+      generation. Rather than selecting from a fixed set of voices, the system could generate narration using voices
+      modeled after familiar caregivers, such as a parent, supporting emotional comfort and self-relevance during
+      reading. Together, these directions suggest interesting opportunities for extending StoryBridge’s design while
+      continuing to support multilingual access, agency, and attention.
+    </p>
+
+    <h2 id="discussion"><span class="sec-num">3</span> Discussion</h2>
+    <p>
+      StoryBridge positions generative AI as a peripheral support to maintain the physical picture book as the primary
+      focus. This section explores future research directions: evaluating Long-Term Language Learning Outcomes (3.1),
+      ensuring Safe and Coherent Translation with context-aware safety models (3.2), and designing to Sustain Attention
+      Through Minimal Latency (3.3). These directions aim to refine how AI can enhance the reading experience while
+      preserving the unique benefits of picture books in early literacy.
+    </p>
+
+    <h3 id="learning-outcomes"><span class="sec-num">3.1</span> Long-Term Language Learning Outcomes</h3>
+    <p>
+      A critical direction for extending StoryBridge involves understanding and enhancing its impact on sustained
+      vocabulary acquisition. While affective narration and aligned translations support immediate comprehension during
+      reading sessions, their long-term educational value depends on whether children later recognize, recall, and
+      reuse the same words in new contexts. We therefore see an opportunity to investigate how these peripheral supports
+      can be extended beyond momentary comprehension to encourage repeated exposure and active engagement with
+      vocabulary over time. Future iterations could incorporate low-friction post-reading activities designed to
+      facilitate vocabulary consolidation by inviting children to actively utilize newly encountered words. For example,
+      a "story replay" feature could allow children to tap illustrated objects or characters on the picture books to
+      hear their names and related phrases repeated in context, transforming passive listening into playful
+      exploration. The system might also prompt simple personal connections—"Can you think of a time you felt anxious,
+      like the character?"—encouraging children to link new vocabulary to their own experiences. These extensions would
+      preserve the peripheral nature of support while creating additional touchpoints for consolidating linguistic
+      knowledge beyond the immediate reading session.
+    </p>
+    <p>
+      Beyond vocabulary acquisition, supporting children’s ability to understand and reconstruct story narratives
+      represents another promising direction. Multilingual children need to track how characters change across scenes,
+      understand why events happen, and connect story moments into a coherent whole—skills that become more challenging
+      when language barriers interrupt comprehension. StoryBridge currently provides immediate linguistic support at
+      each page turn, but this could be extended to more explicitly scaffold narrative understanding. Future research
+      could explore supports that help children build connections across the story—for example, brief visual highlights
+      drawing attention to recurring characters as they reappear, or optional "story pause" moments with gentle prompts
+      like "Remember when the character felt sad? How do they feel now?" At natural breaks, condensed recaps could
+      reinforce how earlier events led to current situations, helping children maintain narrative coherence despite
+      unfamiliar words. Longitudinal studies would help identify which combination of peripheral supports best
+      facilitates children’s capacity to retell stories and transfer narrative understanding across linguistic
+      contexts.
+    </p>
+
+    <h3 id="safe-translation"><span class="sec-num">3.2</span> Safe and Coherent Translation</h3>
+    <p>
+      Ensuring content safety in AI-generated translations for young children highlights the limitations of
+      keyword-based filtering approaches. StoryBridge currently removes potentially inappropriate terms detected during
+      OCR prior to translation, providing a basic level of protection. However, such filtering can overcorrect by
+      deleting character names, narrative elements, or symbolic terms such as “monster” that function as moral or
+      emotional devices rather than literal threats. These failures illustrate how safety mechanisms that ignore
+      narrative context can fragment stories and undermine comprehension, suggesting the need for safety approaches that
+      distinguish harmful content from developmentally appropriate tension.
+    </p>
+    <p>
+      Addressing this challenge likely requires moving beyond static filtering toward context-aware models designed for
+      children’s storytelling. Large language models fine-tuned on children’s literature and safety data could assess
+      how potentially sensitive terms function within a narrative and respond through adaptive rephrasing rather than
+      outright deletion. Such systems could support adjustable sensitivity levels or caregiver-configurable controls,
+      allowing families to balance protection and narrative richness according to their preferences. For the HCI
+      community, this raises broader questions about how to design transparent, usable safety controls and how to
+      integrate content moderation across language, culture, and emotion in ways that protect children without
+      constraining access to meaningful stories.
+    </p>
+
+    <h3 id="latency"><span class="sec-num">3.3</span> Sustaining Attention Through Minimal Latency</h3>
+    <p>
+      Children’s attentional dynamics pose distinct challenges for responsive AI systems in early reading contexts.
+      Existing AI-based reading tools often rely on upfront preprocessing, requiring caregivers to photograph entire
+      books and wait for OCR and system initialization, a delay during which children’s motivation can quickly fade.
+      StoryBridge reduces this initial friction by embedding digitization into the act of reading itself, enabling
+      page-by-page interaction with support delivered incrementally.
+    </p>
+    <p>
+      Beyond efforts to reduce waiting time, our discussion suggests that making moments of delay enjoyable and playful
+      may be equally important when designing responsive AI systems for children. In StoryBridge, brief narration delays
+      were accompanied by a simple balloon-popping activity, intended to help sustain attention during processing.
+      While limited in scope, this design choice points toward a broader perspective for the HCI community:
+      responsiveness in children’s AI systems may be shaped not only by how fast systems respond, but by how waiting is
+      experienced within the interaction.
+    </p>
+
+    <h2 id="conclusion"><span class="sec-num">4</span> Conclusion</h2>
+    <p>
+      In this work, we introduced <em>StoryBridge</em>, an augmented reading system that supports multilingual children
+      while preserving the physical picture book as a material anchor for meaning-making. By positioning generative AI
+      as peripheral support through page-level auditory augmentation, StoryBridge enhances linguistic accessibility
+      without disrupting embodied reading practices or children’s agency. Beyond presenting a system, this work
+      highlights broader design challenges for the HCI community: how to design AI that supports long-term language
+      learning and narrative understanding without shifting attention away from the material artifact; how to balance
+      safety, translation fidelity, and narrative coherence when generating child-facing content across languages; and
+      how to reconceptualize responsiveness in children’s AI systems so that moments of waiting remain engaging rather
+      than disruptive. Future work will evaluate StoryBridge’s long-term impact on vocabulary growth and narrative
+      development while exploring additional interaction modalities that reinforce the book’s role as a stable anchor
+      for learning. We hope this work encourages further exploration of AI systems that augment, rather than replace,
+      embodied literacy practices.
+    </p>
+
+    <h2 id="references">References</h2>
+    <ol class="references">
+      <li>
+        <span class="ref-num">[1]</span>
+        <span>
+          Jiaju Chen, Minglong Tang, Yuxuan Lu, Bingsheng Yao, Elissa Fan, Xiaojuan Ma, Ying Xu, Dakuo Wang, Yuling Sun,
+          and Liang He. 2025. Characterizing LLM-Empowered Personalized Story Reading and Interaction for Children:
+          Insights From Multi-Stakeholder Perspectives. In <em>Proceedings of the 2025 CHI Conference on Human Factors in
+          Computing Systems (CHI ’25)</em>. Association for Computing Machinery, New York, NY, USA, Article 1002, 24 pages.{' '}
+          <a href="https://doi.org/10.1145/3706598.3713275">doi:10.1145/3706598.3713275</a>
+        </span>
+      </li>
+      <li>
+        <span class="ref-num">[2]</span>
+        <span>
+          Sheila J Cunningham, Joanne L Brebner, Francis Quinn, and David J Turk. 2014. The self-reference effect on
+          memory in early childhood. <em>Child Development</em> 85, 2 (mar 2014), 808–823.{' '}
+          <a href="https://doi.org/10.1111/cdev.12144">doi:10.1111/cdev.12144</a>
+        </span>
+      </li>
+      <li>
+        <span class="ref-num">[3]</span>
+        <span>
+          Pauline Harris. 2005. At the interface between reader and text: Devices in children’s picture books that
+          mediate reader expectations and interpretations. In <em>Proceedings of Australian Association of Research in
+          Education Annual Conference</em>. Australian Association for Research in Education, Parramatta, Australia.{' '}
+          <a href="https://www.aare.edu.au/data/publications/2005/har05606.pdf"
+            >https://www.aare.edu.au/data/publications/2005/har05606.pdf</a
+          >
+        </span>
+      </li>
+      <li>
+        <span class="ref-num">[4]</span>
+        <span>
+          Kunlei He, Julian Levine, Kelsyann Cervera, Santiago Ojeda-Ramirez, Ying Xu, and Mark Warschauer. 2024. A Home
+          Study of Parent-Child Co-Reading with a Bilingual Conversational Agent. In <em>Extended Abstracts of the CHI
+          Conference on Human Factors in Computing Systems</em> (Honolulu, HI, USA) <em>(CHI EA ’24)</em>. Association for
+          Computing Machinery, New York, NY, USA, Article 17, 8 pages.{' '}
+          <a href="https://doi.org/10.1145/3613905.3650836">doi:10.1145/3613905.3650836</a>
+        </span>
+      </li>
+      <li>
+        <span class="ref-num">[5]</span>
+        <span>
+          Edwin Hutchins. 2005. Material anchors for conceptual blends. <em>Journal of Pragmatics</em> 37, 10 (2005),
+          1555–1577. <a href="https://doi.org/10.1016/j.pragma.2004.06.008">doi:10.1016/j.pragma.2004.06.008</a>{' '}
+          Conceptual Blending Theory.
+        </span>
+      </li>
+      <li>
+        <span class="ref-num">[6]</span>
+        <span>
+          Feiwen Xiao, Ellen Wenting Zou, Jiaju Lin, Zhaohui Li, and Dandan Yang. 2025. Parent-led vs. AI-guided dialogic
+          reading: Evidence from a randomized controlled trial in children’s e-book context. <em>British Journal of
+          Educational Technology</em> 56, 5 (2025), 1784–1813.
+          arXiv:<a href="https://berajournals.onlinelibrary.wiley.com/doi/pdf/10.1111/bjet.13615"
+            >https://berajournals.onlinelibrary.wiley.com/doi/pdf/10.1111/bjet.13615</a
+          >{' '}
+          <a href="https://doi.org/10.1111/bjet.13615">doi:10.1111/bjet.13615</a>
+        </span>
+      </li>
+    </ol>
+  </article>
+</BaseLayout>

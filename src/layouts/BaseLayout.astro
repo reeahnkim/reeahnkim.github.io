@@ -1,7 +1,7 @@
 ---
 import '../styles/global.css';
 import { withBase } from '../lib/url';
-import { CONTACT, NAV_ITEMS, SITE } from '../consts';
+import { CONTACT, SITE } from '../consts';
 
 interface Props {
   /** Page title. Omit on the home page to use the site name alone. */
@@ -28,8 +28,6 @@ const canonicalURL = new URL(Astro.url.pathname, siteBase);
 const imageURL = new URL(withBase(image), siteBase);
 const fullTitle = title ? `${title} · ${SITE.title}` : SITE.title;
 
-const currentPath = Astro.url.pathname;
-const isActive = (href: string) => currentPath.startsWith(withBase(href));
 const year = new Date().getFullYear();
 ---
 
@@ -45,8 +43,7 @@ const year = new Date().getFullYear();
     <meta name="author" content="Reeahn Kim" />
     <meta name="generator" content={Astro.generator} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
-    <link rel="icon" href={withBase('/favicon.ico')} sizes="32x32" />
-    <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+    <link rel="icon" href={withBase('/favicon.ico')} sizes="16x16 32x32 48x48" />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
 
@@ -66,20 +63,6 @@ const year = new Date().getFullYear();
     <slot name="head" />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <a class="brand" href={withBase('/')}>{SITE.title}</a>
-      <nav class="site-nav" aria-label="Main">
-        {
-          NAV_ITEMS.map((item) => (
-            <a href={withBase(item.href)} aria-current={isActive(item.href) ? 'page' : undefined}>
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-    </header>
-
     <main id="main">
       <slot />
     </main>
