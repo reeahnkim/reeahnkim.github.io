@@ -650,6 +650,10 @@ h1 + .prose {
     grid-template-columns: 1fr;
   }
 
+  .fig-grid[data-pairs] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .dated-list > li {
     grid-template-columns: 1fr;
   }

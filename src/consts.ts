@@ -13,7 +13,7 @@ export const SITE = {
 export const CONTACT = {
   email: 'rakim21@snu.ac.kr',
   scholar: 'https://scholar.google.com/citations?user=QRFthQfgtwcC',
-  github: 'https://github.com/UnchartedWhispers',
+  github: 'https://github.com/reeahnkim',
 } as const;
 
 /** Header navigation. `href` is relative to the site root. */
@@ -24,4 +24,4 @@ export const NAV_ITEMS = [
   { href: '/cv/', label: 'CV' },
 ] as const;
 
-export const NUNCHI_SWEEP_URL = 'https://unchartedwhispers.github.io/nunchi/metering-sweep.html';
+export const NUNCHI_SWEEP_URL = 'https://reeahnkim.github.io/nunchi/metering-sweep.html';
