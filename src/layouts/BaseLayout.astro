@@ -1,9 +1,5 @@
 ---
-import '@fontsource/asul/400.css';
-import '@fontsource/hedvig-letters-sans/400.css';
 import '../styles/global.css';
-import asulLatin from '@fontsource/asul/files/asul-latin-400-normal.woff2?url';
-import hedvigLatin from '@fontsource/hedvig-letters-sans/files/hedvig-letters-sans-latin-400-normal.woff2?url';
 import { withBase } from '../lib/url';
 import { CONTACT, NAV_ITEMS, SITE } from '../consts';
 
@@ -53,8 +49,6 @@ const year = new Date().getFullYear();
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
-    <link rel="preload" href={hedvigLatin} as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href={asulLatin} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={SITE.title} />
