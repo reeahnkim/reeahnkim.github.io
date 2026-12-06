@@ -229,15 +229,11 @@ strong {
   margin-bottom: 1.1rem;
 }
 
-.intro .lede + p {
-  margin-top: 0.75rem;
-}
-
 .portrait {
   display: block;
-  width: 8.5rem;
-  height: 8.5rem;
-  border-radius: 50%;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 3px;
   object-fit: cover;
 }
 
@@ -635,8 +631,8 @@ h1 + .prose {
 
   .portrait {
     order: -1;
-    width: 6.5rem;
-    height: 6.5rem;
+    width: 9rem;
+    height: 9rem;
   }
 
   .fig-grid[data-stack] {

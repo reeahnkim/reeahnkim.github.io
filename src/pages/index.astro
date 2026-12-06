@@ -40,15 +40,15 @@ const person = {
       <div>
         <h1 id="name">Reeahn Kim</h1>
         <p class="lede">Hi, I’m Reeahn Kim. I study how vision models work with cameras.</p>
-        <p>I’m a graduate researcher at Seoul National University.</p>
       </div>
       <Image
         class="portrait"
         src={portrait}
         alt="Reeahn Kim"
-        width={136}
-        height={136}
-        densities={[1, 2, 3]}
+        width={192}
+        height={192}
+        widths={[192, 288, 384, 480]}
+        sizes="(max-width: 36rem) 9rem, 12rem"
         loading="eager"
       />
     </section>
