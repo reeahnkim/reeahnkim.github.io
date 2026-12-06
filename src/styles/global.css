@@ -131,6 +131,12 @@ strong {
   margin-inline: auto;
 }
 
+/* Makes the column Safari's selection root, so a selection across lines is
+   filled out to the column's edges instead of the window's. */
+.page {
+  position: relative;
+}
+
 .site-header {
   display: flex;
   flex-wrap: wrap;
