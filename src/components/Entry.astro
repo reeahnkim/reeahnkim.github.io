@@ -1,6 +1,7 @@
 ---
 // One item in a home page list: a project, demo or paper. The thumbnail sits
 // beside the title, so its alt text stays empty and the title names it.
+// The thumbnail and the title both open the entry's main link.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -16,31 +17,60 @@ interface Props {
   /** In Reeahn's own words. */
   description?: string;
   links?: { label: string; href: string }[];
+  /** Where the thumbnail and title lead. Defaults to the first link. */
+  href?: string;
   /** Shown only in `npm run dev` while the description is still to come. */
   todo?: string;
 }
 
-const { title, image, imagePosition, role, period, authors, venue, description, links = [], todo } = Astro.props;
+const {
+  title,
+  image,
+  imagePosition,
+  role,
+  period,
+  authors,
+  venue,
+  description,
+  links = [],
+  href,
+  todo,
+} = Astro.props;
+const target = href ?? links[0]?.href;
 const ME = 'Reeahn Kim';
 const showTodo = import.meta.env.DEV && !description && todo;
-const separator = (i: number, n: number) => (i === n - 1 ? '' : i === n - 2 ? (n > 2 ? ', and ' : ' and ') : ', ');
+const separator = (i: number, n: number) =>
+  i === n - 1 ? '' : i === n - 2 ? (n > 2 ? ', and ' : ' and ') : ', ';
 ---
 
 <article class:list={['entry', { 'entry-text-only': !image }]}>
   {
-    image && (
-      <Image
-        class="entry-thumb"
-        src={image}
-        alt=""
-        widths={[144, 216, 288, 432]}
-        sizes="(max-width: 40rem) 6rem, 11rem"
-        style={imagePosition ? `object-position: ${imagePosition}` : undefined}
-      />
-    )
+    image &&
+      (target ? (
+        // The title is the same link, so this one stays out of the tab order and the accessibility tree.
+        <a class="entry-thumb-link" href={target} tabindex="-1" aria-hidden="true">
+          <Image
+            class="entry-thumb"
+            src={image}
+            alt=""
+            widths={[144, 216, 288, 432]}
+            sizes="(max-width: 40rem) 6rem, 11rem"
+            style={imagePosition ? `object-position: ${imagePosition}` : undefined}
+          />
+        </a>
+      ) : (
+        <Image
+          class="entry-thumb"
+          src={image}
+          alt=""
+          widths={[144, 216, 288, 432]}
+          sizes="(max-width: 40rem) 6rem, 11rem"
+          style={imagePosition ? `object-position: ${imagePosition}` : undefined}
+        />
+      ))
   }
   <div>
-    <h3 class="entry-title">{title}</h3>
+    <h3 class="entry-title">{target ? <a href={target}>{title}</a> : title}</h3>
     {(role || period) && <p class="entry-meta">{[role, period].filter(Boolean).join(' · ')}</p>}
     {
       authors && (
