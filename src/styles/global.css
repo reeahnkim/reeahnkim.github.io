@@ -461,6 +461,16 @@ strong {
   text-wrap: balance;
 }
 
+.paper-authors {
+  margin-top: 1rem;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.paper-authors strong {
+  color: var(--ink);
+}
+
 .paper-links {
   margin-top: 1.25rem;
 }

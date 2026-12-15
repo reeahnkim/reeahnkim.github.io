@@ -4,13 +4,13 @@
 // text is left out: the "Anonymous Author(s)" placeholder, the reference
 // format, the copyright block and the running heads. The figures are cut from
 // the PDF as they appear there. Do not edit the wording.
+// The author names and their order are from Reeahn's own citation of the paper.
 import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { withBase } from '../../lib/url';
 import figure1 from '../../assets/storybridge/paper-figure-1.png';
 import figure2 from '../../assets/storybridge/paper-figure-2.jpg';
 
-const showTodo = import.meta.env.DEV;
 // Reeahn's own one-line description from the home page.
 const description =
   'StoryBridge is a Human-Computer Interaction project working with multilingual children. The system supports real-time audio translations of picture books.';
@@ -24,7 +24,9 @@ const description =
         <span class="paper-name">StoryBridge:</span>{' '}
         <span class="paper-subtitle">Augmenting Picture Books as Material Anchors for Multilingual Reading</span>
       </h1>
-      {showTodo && <p class="todo">Author names go here, if you want them on the page.</p>}
+      <p class="paper-authors">
+        <strong>Reeahn Kim</strong>, Eugene Sohn, Solji Kim, Shinwon Lee, and Taeho Han
+      </p>
       <ul class="pill-row paper-links" aria-label="Links">
         <li><a class="pill" href="https://github.com/snuhcs-course/swpp-2025-project-team-09">GitHub</a></li>
       </ul>
