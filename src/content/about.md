@@ -5,4 +5,4 @@
 ---
 
 I study how vision models work with cameras.\
-My interests are active perception, computational photography, and vision-language models. I earned my B.S. in Computer Science and Engineering at Seoul National University in 2026.
+My interests are active perception, computational imaging, and vision-language models. I earned my B.S. in Computer Science and Engineering at Seoul National University in 2026.
